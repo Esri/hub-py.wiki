@@ -1,1 +1,6 @@
-Welcome to the hub-py wiki!
+## Hub.py 
+
+```myHub = Hub("community organization URL")```
+
+Eg. ```myHub = Hub("https://cityxcommunity.maps.arcgis.com/home/index.html")```
+
