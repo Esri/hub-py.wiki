@@ -1,6 +1,7 @@
 ## Hub.py 
 
 You start by referencing a Hub to interact with and explore, using:
+
 ```myHub = Hub("community organization URL")```
 
 Eg. ```myHub = Hub("https://cityxcommunity.maps.arcgis.com/home/index.html")```
