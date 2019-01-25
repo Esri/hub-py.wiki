@@ -4,7 +4,9 @@ You start by referencing a Hub to interact with and explore, using:
 
 ```myHub = Hub("community organization URL")```
 
-Eg. ```myHub = Hub("https://cityxcommunity.maps.arcgis.com/home/index.html")```
+Eg. ```myHub = Hub("https://cityxcommunity.maps.arcgis.com/home/index.html", username=None, password=None)```
+
+Providing user credentials, though optional, allows you to access private content and make changes.
 
 
 1. ```myHub.initiatives()```
@@ -27,9 +29,10 @@ gives a list of reference ids of every initiative within this Hub.
 gives the description of the Initiative based on a match (if at all) on the name(title) string provided. Else, returns name and description of every Initiative.
 
 
-5. ```myHub.initiative_search(name=None, created=None, modified=None, tags=None)```
+5. ```myHub.initiative_search(initiative_id=None, name=None, created=None, modified=None, tags=None)```
 
 returns details of matching initiative(s) based on one or more of the parameters provided. 
+* `initiative_id` - ItemId of desired initiative
 * `name` - Initiative name string provided. Eg. `name='Vision'` will return all initiatives with 'Vision' in their title.
 * `created` - number of days within which an initiative was created. Eg. `created=30` returns initiatives created within the last month.
 * `modified` - number of days within which an initiative was modified.
@@ -61,3 +64,13 @@ given the _exact_ name of the initiative, it returns all the events for that par
 returns details of matching event(s) based on one or more of the parameters provided. 
 * `name` - Event name string provided. Eg. `name='Vision'` will return all events with 'Vision' in their title.
 * `location` - Event location string provided. Eg. `location='DC'` will return all events with 'DC' in their location.
+
+
+11. ```myHub.indicator_layers(initiative_id=None)```
+
+returns `id`, `itemId`, `name` and `url` for every indicator (data) within this initiative.
+
+
+12. ```add_derived_indicator(initiative_id, indicator_object)```
+
+Given `initiative_id` and json object of the indicator to be updated ([reference](https://github.com/ArcGIS/Hub/blob/master/initiative.md#initiative-data-schema-version-20) for indicator structure), this will register a new indicator to your initiative apps.
