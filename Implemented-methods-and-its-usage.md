@@ -68,7 +68,7 @@ returns details of matching event(s) based on one or more of the parameters prov
 
 11. ```myHub.indicator_layers(initiative_id=None)```
 
-returns `id`, `itemId`, `name` and `url` for every indicator (data) within this initiative.
+returns `id`, `itemId`, `name`, `url`, and attribute `mappings` (if available) for every indicator (data) within this initiative.
 
 
 12. ```add_derived_indicator(initiative_id, indicator_object)```
