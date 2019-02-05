@@ -1,5 +1,5 @@
 1. Class Hub:
-* Creates instance of a Hub (inherits from GIS in `arcgis`)
+* Creates instance of a Hub based on org url (login credentials optional)
 
 Hub specific properties:
 * hub.siteId
@@ -18,7 +18,7 @@ Current methods:
 * hub.event.search()
 * hub.event.get()
 * hub.indicator.add()
-* hub.inidcator.get()
+* hub.indicator.get()
 
 Future methods:
 * hub.initiative.add()
@@ -27,5 +27,5 @@ Future methods:
 * hub.event.add()
 * hub.event.update()
 * hub.event.delete()
-* hub.inidcator.update()
-* hub.inidcator.delete()
+* hub.indicator.update()
+* hub.indicator.delete()
