@@ -3,10 +3,18 @@
 
 Hub specific properties:
 * hub.siteId
-* hub.siteDomain
 * hub.org
 * hub.initiatives - Returns list of {InitiativeIds + InitiativeNames} within 
 * hub.events - Returns list of {EventIds + EventNames} within 
+
+Initiative specific properties:
+* initiative.url
+* initiative.description
+* initiative.indicators
+
+Event specific properties:
+* event.attendees
+* event.description
 
 2. Class InitiativeManager, EventManager, IndicatorManager:
 * Allows for CRUD operations on each entity (refer to ContentManager, GroupManager, UserManager from `arcgis`)
