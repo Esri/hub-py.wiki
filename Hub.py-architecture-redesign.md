@@ -2,8 +2,7 @@
 * Creates instance of a Hub based on org url (login credentials optional)
 
 Hub specific properties:
-* hub.siteId
-* hub.org
+* hub.orgs
 * hub.initiatives - Returns list of {InitiativeIds + InitiativeNames} within 
 * hub.events - Returns list of {EventIds + EventNames} within 
 
