@@ -7,9 +7,10 @@ Hub specific properties:
 * hub.events - Returns list of {EventIds + EventNames} within 
 
 Initiative specific properties:
-* initiative.url
-* initiative.description
-* initiative.indicators
+* initiatives.url
+* initiatives.description
+* initiatives.names
+* initiatives.indicators
 
 Event specific properties:
 * event.attendees
@@ -20,19 +21,19 @@ Event specific properties:
 
 E.g. methods for ..Manager classes:
 Current methods:
-* hub.initiative.search()
-* hub.initiative.get()
-* hub.event.search()
-* hub.event.get()
-* hub.indicator.add()
-* hub.indicator.get()
+* hub.initiatives.search()
+* hub.initiatives.get()
+* hub.events.search()
+* hub.events.get()
+* hub.indicators.add()
+* hub.indicators.get()
 
 Future methods:
-* hub.initiative.add()
-* hub.initiative.update()
-* hub.initiative.delete()
-* hub.event.add()
-* hub.event.update()
-* hub.event.delete()
-* hub.indicator.update()
-* hub.indicator.delete()
+* hub.initiatives.add()
+* hub.initiatives.update()
+* hub.initiatives.delete()
+* hub.events.add()
+* hub.events.update()
+* hub.events.delete()
+* hub.indicators.update()
+* hub.indicators.delete()
