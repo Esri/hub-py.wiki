@@ -65,7 +65,7 @@
 * url:  Returns the url of the initiative editor
 * siteUrl: Returns the url of the initiative site
 
-** Lazy Properties**
+**Lazy Properties**
 
 * indicators: The resource manager for an Initiative's indicators. See :class:`~arcgis.apps.hub.IndicatorManager`.
 
@@ -142,7 +142,7 @@
             >> True
         """
 
-**3.class InitiativeManager()***
+**3.class InitiativeManager()**
 
     """
     Helper class for managing initiatives within a Hub. This class is not created by users directly. 
@@ -234,50 +234,29 @@
            A list of matching initiatives.
         """
 
-4. **class Indicator()**
+
+
+**4.class Indicator()**
     """
     Represents an indicator within an initiative. Initiatives use Indicators to standardize 
     data sources for ready-to-use analysis and comparison. Indicators are measurements of a system 
     including features, calculated metrics, or quantified goals. 
     """
 
-@property
-    def indicatorId(self):
-        """
-        Returns the id of the indicator
-        """
+**Attributes**
 
- @property
-    def indicatorType(self):
-        """
-        Returns the type (Data/Parameter) of the indicator
-        """
+*indicatorId: Returns the id of the indicator
+* indicatorType: Returns the type (Data/Parameter) of the indicator
+* optional: Status if the indicator is optional (True/False)
+* url: Returns the data layer url (if configured) of the indicator
+* itemId: Returns the item id of the data layer (if configured) of the indicator
+* mappings: Returns the attribute mapping from data layer (if configured) of the indicator
+   
+**Methods**
 
-@property
-    def optional(self):
-        """
-        Status if the indicator is optional (True/False)
-        """
+* def delete(self):
 
-@property
-    def url(self):
-        """
-        Returns the data url (if configured) of the indicator
-        """
 
-@property
-    def itemId(self):
-        """
-        Returns the item id of the data layer (if configured) of the indicator
-        """
-
- @property
-    def mappings(self):
-        """
-        Returns the attribute mapping from data layer (if configured) of the indicator
-        """
-
-def delete(self):
         """
         Deletes an indicator from the initiative
 
@@ -294,12 +273,17 @@ def delete(self):
             >> True
         """
 
-def get_data(self):
+
+* def get_data(self):
+
+
         """
         Retrieves the data associated with an indicator
         """
 
-def update(self, indicator_properties=None):
+* def update(self, indicator_properties=None):
+
+
         """
         Updates properties of an initiative
 
@@ -321,7 +305,9 @@ def update(self, indicator_properties=None):
 
         """
 
-5. **class IndicatorManager()**
+
+**5. class IndicatorManager()**
+
 """Helper class for managing indicators within an initiative. This class is not created by users directly. 
     An instance of this class, called 'indicators', is available as a property of the Initiative object. Users
     call methods on this 'indicators' object to manipulate (add, get, search, etc) indicators of a particular
@@ -329,6 +315,14 @@ def update(self, indicator_properties=None):
     """
 
 """
+
+**Methods**
+
+* def add(self, indicator_properties):
+
+
+"""
+
         Adds a new indicator to given initiative.
 
         *Key:Value Dictionary Options for Argument indicator_properties*
@@ -364,7 +358,9 @@ def update(self, indicator_properties=None):
 
         """
 
-def get(self, indicator_id):
+* def get(self, indicator_id):
+
+
         """ Returns the indicator object for the specified indicator_id.
 
         =======================    =============================================================
@@ -378,7 +374,9 @@ def get(self, indicator_id):
 
         """
 
-def search(self, indicator_id=None, url=None, itemId=None, name=None):
+* def search(self, indicator_id=None, url=None, itemId=None, name=None):
+
+
         """ 
         Searches for indicators within an initiative.
 
@@ -398,7 +396,9 @@ def search(self, indicator_id=None, url=None, itemId=None, name=None):
            A list of matching indicators.
         """
 
-5. **class Event()**
+
+**6.class Event()**
+
 """
     Represents an event in a Hub. A Hub has many Events that can be associated with an Initiative.
     Events are meetings for people to support an Initiative. Events are scheduled by an organizer 
@@ -406,104 +406,39 @@ def search(self, indicator_id=None, url=None, itemId=None, name=None):
     as well as gather and archive content during the event for later retrieval or analysis.
     """
 
-@property
-    def title(self):
-        """
-        Returns the title of the event
-        """
+**Attributes**
 
-@property
-    def location(self):
-        """
-        Returns the location of the event
-        """
+* title: Returns the title of the event
+* location: Returns the location of the event
+* initiativeId: Returns the initiative id of the event if it belongs to an Initiative
+* siteId: Returns the site id of the event site
+* organizerName: Returns the name of the organizer of the event
+* organizers: Returns names of all organizers of the event
+* description: Returns description of the event
+* startDate: Returns start date of the event in UNIX time
+* endDate: Returns end date of the event in UNIX time
+* creator: Returns creator of the event
+* capacity: Returns attendance capacity for attendees of the event
+* attendance: Returns attendance count for a past event
+* status: Returns status of the event
+* isCancelled: Check if event is Cancelled
+* geometry: Returns co-ordinates of the event location
 
-@property
-    def initiativeId(self):
-        """
-        Returns the initiative id of the event if it belongs to an Initiative
-        """
 
-@property
-    def siteId(self):
-        """
-        Returns the site id of the event site
-        """
+**7.class EventManager()**
 
-@property
-    def organizerName(self):
-        """
-        Returns the name of the organizer of the event
-        """
-
-@property
-    def organizers(self):
-        """
-        Returns names of all organizers of the event
-        """
-
-@property
-    def description(self):
-        """
-        Returns description of the event
-        """
-
- @property
-    def startDate(self):
-        """
-        Returns start date of the event in UNIX time
-        """
-
-@property
-    def endDate(self):
-        """
-        Returns end date of the event in UNIX time
-        """
-
- @property
-    def creator(self):
-        """
-        Returns creator of the event
-        """
-
-@property
-    def capacity(self):
-        """
-        Returns seating capacity for attendees of the event
-        """
-
-@property
-    def attendance(self):
-        """
-        Returns attendance count for a past event
-        """
-
-@property
-    def status(self):
-        """
-        Returns status of the event
-        """
-
-@property
-    def isCancelled(self):
-        """
-        Check if event is Cancelled
-        """
-
-@property
-    def geometry(self):
-        """
-        Returns co-ordinates of the event location
-        """
-
-5. **class EventManager()**
 """Helper class for managing events within a Hub. This class is not created by users directly. 
     An instance of this class, called 'events', is available as a property of the Hub object. Users
     call methods on this 'events' object to manipulate (add, get, search, get_map etc) events 
     of a particular Hub. 
     """
 
-def search(self, initiative_id=None, title=None, location=None, organizerName=None):
+**Methods**
+
+
+* def search(self, initiative_id=None, title=None, location=None, organizerName=None):
+
+
         """ 
         Searches for events within a Hub.
 
@@ -523,7 +458,10 @@ def search(self, initiative_id=None, title=None, location=None, organizerName=No
            A list of matching indicators.
         """
 
-def get_map(self):
+
+* def get_map(self):
+
+
         """
         Plot all events for a Hub in an embedded webmap within the notebook.
         """
