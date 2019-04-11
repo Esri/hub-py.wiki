@@ -1,6 +1,6 @@
 ## arcgishub.py 
 
-1. **class Hub()**
+** 1. class Hub()**
 
 """
     Entry point into the Hub module. Lets you access an individual hub and its components.
@@ -34,71 +34,40 @@
 
 """
     
-**Attributes**
+**Properties**
 
 * enterprise_orgId:  Returns the org id of the associated AGOL Enterprise Organization for an authorized GIS.
-
 * community_orgId: Returns the org id of the associated AGOL Community Organization for an authorized GIS.
-
 * enterprise_orgUrl: Returns the url of the associated AGOL Enterprise Organization for an authorized GIS.
-
 * community_orgUrl: Returns the url of the associated AGOL Community Organization for an authorized GIS.
 
+**Lazy Properties**
 
-2. **class Initiative()**
+* initiatives: The resource manager for Hub initiatives. See :class:`~arcgis.apps.hub.InitiativeManager`.
+* events: The resource manager for Hub events. See :class:`~arcgis.apps.hub.EventsManager`.
+
+
+
+**2. class Initiative()**
     """
     Represents an initiative within one's Hub. An Initiative supports 
     policy- or activity-oriented goals through workflows, tools and team collaboration.
     """
 
-@property
-    def itemId(self):
-        """
-        Returns the item id of the initiative item
-        """
+    
+**Attributes**
 
-@property
-    def title(self):
-        """
-        Returns the title of the initiative item
-        """
+* itemId: Returns the item id of the initiative item
+* title: Returns the title of the initiative item
+* description: Getter/Setter for the initiative description
+* snippet: Getter/Setter for the initiative snippet
+* owner: Returns the owner of the initiative item
+* url:  Returns the url of the initiative editor
+* siteUrl: Returns the url of the initiative site
 
-@property
-    def description(self):
-        """
-        Getter/Setter for the initiative description
-        """
+** Lazy Properties**
 
-@property
-    def snippet(self):
-        """
-        Getter/Setter for the initiative snippet
-        """
-
-@property
-    def owner(self):
-        """
-        Returns the owner of the initiative item
-        """
-
-@property
-    def url(self):
-        """
-        Returns the url of the initiative editor
-        """
-
-@property
-    def siteUrl(self):
-        """
-        Returns the url of the initiative site
-        """
-
-@_lazy_property
-    def indicators(self):
-        """
-        The resource manager for an Initiative's indicators. 
-        See :class:`~arcgis.apps.hub.IndicatorManager`.
-        """
+* indicators: The resource manager for an Initiative's indicators. See :class:`~arcgis.apps.hub.IndicatorManager`.
 
 def delete(self, dry_run=False):
         """
