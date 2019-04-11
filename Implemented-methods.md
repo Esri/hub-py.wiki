@@ -35,40 +35,14 @@
 """
     
 **Attributes**
-enterprise_orgId():
-"""
-Returns the org id of the associated AGOL Enterprise Organization for an authorized GIS.
-"""
+enterprise_orgId:  Returns the org id of the associated AGOL Enterprise Organization for an authorized GIS.
 
-@property
-    def community_orgId(self):
-        """
-        Returns the org id of the associated AGOL Community Organization for an authorized GIS.
-        """
+community_orgId: Returns the org id of the associated AGOL Community Organization for an authorized GIS.
 
-@property
-    def enterprise_orgUrl(self):
-        """
-        Returns the url of the associated AGOL Enterprise Organization for an authorized GIS.
-        """
+enterprise_orgUrl: Returns the url of the associated AGOL Enterprise Organization for an authorized GIS.
 
-@property
-    def community_orgUrl(self):
-        """
-        Returns the url of the associated AGOL Community Organization for an authorized GIS.
-        """
+community_orgUrl: Returns the url of the associated AGOL Community Organization for an authorized GIS.
 
-@_lazy_property
-    def initiatives(self):
-        """
-        The resource manager for Hub initiatives. See :class:`~arcgis.apps.hub.InitiativeManager`.
-        """
-
-@_lazy_property
-    def events(self):
-        """
-        The resource manager for Hub events. See :class:`~arcgis.apps.hub.EventsManager`.
-        """
 
 2. **class Initiative()**
     """
