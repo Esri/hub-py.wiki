@@ -3,7 +3,8 @@
 1. **class Hub()**
 """
     Entry point into the Hub module. Lets you access an individual hub and its components.
-    .. code-block:: python
+"""    
+```
 
     from arcgis.gis import GIS
     gis = arcgis.gis.GIS("https://arcgis.com", "<username>", "<password>")
@@ -11,7 +12,8 @@
     a_Initiative = myHub.initiatives.get(itemId)
     a_Indicators = a_Initiative.indicators.search()
     myEvents = myHub.events.search()
-
+```
+"""
     ================    ===============================================================
     **Argument**        **Description**
     ----------------    ---------------------------------------------------------------
@@ -26,13 +28,13 @@
                         is not provided, the user is prompted in the interactive dialog.
     ================    ===============================================================
 
-    """
+"""
     
-@property
-    def enterprise_orgId(self):
-        """
-        Returns the org id of the associated AGOL Enterprise Organization for an authorized GIS.
-        """
+**Attributes**
+enterprise_orgId():
+"""
+Returns the org id of the associated AGOL Enterprise Organization for an authorized GIS.
+"""
 
 @property
     def community_orgId(self):
