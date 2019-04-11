@@ -48,7 +48,10 @@
 
 
 
+
 **2. class Initiative()**
+
+
     """
     Represents an initiative within one's Hub. An Initiative supports 
     policy- or activity-oriented goals through workflows, tools and team collaboration.
@@ -144,6 +147,8 @@
 
 **3.class InitiativeManager()**
 
+
+
     """
     Helper class for managing initiatives within a Hub. This class is not created by users directly. 
     An instance of this class, called 'initiatives', is available as a property of the Hub object. Users
@@ -237,6 +242,8 @@
 
 
 **4.class Indicator()**
+
+
     """
     Represents an indicator within an initiative. Initiatives use Indicators to standardize 
     data sources for ready-to-use analysis and comparison. Indicators are measurements of a system 
@@ -245,7 +252,7 @@
 
 **Attributes**
 
-*indicatorId: Returns the id of the indicator
+* indicatorId: Returns the id of the indicator
 * indicatorType: Returns the type (Data/Parameter) of the indicator
 * optional: Status if the indicator is optional (True/False)
 * url: Returns the data layer url (if configured) of the indicator
@@ -307,6 +314,8 @@
 
 
 **5. class IndicatorManager()**
+
+
 
 """Helper class for managing indicators within an initiative. This class is not created by users directly. 
     An instance of this class, called 'indicators', is available as a property of the Initiative object. Users
@@ -399,6 +408,7 @@
 
 **6.class Event()**
 
+
 """
     Represents an event in a Hub. A Hub has many Events that can be associated with an Initiative.
     Events are meetings for people to support an Initiative. Events are scheduled by an organizer 
@@ -426,6 +436,8 @@
 
 
 **7.class EventManager()**
+
+
 
 """Helper class for managing events within a Hub. This class is not created by users directly. 
     An instance of this class, called 'events', is available as a property of the Hub object. Users
