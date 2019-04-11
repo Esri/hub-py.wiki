@@ -1,9 +1,11 @@
 ## arcgishub.py 
 
 1. **class Hub()**
+
 """
     Entry point into the Hub module. Lets you access an individual hub and its components.
 """    
+
 ```
 
     from arcgis.gis import GIS
@@ -13,7 +15,9 @@
     a_Indicators = a_Initiative.indicators.search()
     myEvents = myHub.events.search()
 ```
+
 """
+
     ================    ===============================================================
     **Argument**        **Description**
     ----------------    ---------------------------------------------------------------
