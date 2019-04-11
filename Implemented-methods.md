@@ -1,6 +1,6 @@
 ## arcgishub.py 
 
-** 1. class Hub()**
+**1. class Hub()**
 
 """
     Entry point into the Hub module. Lets you access an individual hub and its components.
@@ -69,7 +69,12 @@
 
 * indicators: The resource manager for an Initiative's indicators. See :class:`~arcgis.apps.hub.IndicatorManager`.
 
-def delete(self, dry_run=False):
+
+**Methods**
+
+* def delete(self, dry_run=False):
+
+
         """
         Deletes the initiative. If unable to delete, raises a RuntimeException. To know if you can 
         safely delete the item, use the optional parameter 'dry_run'
@@ -96,8 +101,10 @@ def delete(self, dry_run=False):
             >> True
         """
 
-def update(self, initiative_properties=None, data=None, thumbnail=None, metadata=None):
-        """ Updates the initiative.
+* def update(self, initiative_properties=None, data=None, thumbnail=None, metadata=None):
+        
+
+""" Updates the initiative.
 
 
         .. note::
@@ -135,13 +142,20 @@ def update(self, initiative_properties=None, data=None, thumbnail=None, metadata
             >> True
         """
 
-3. ** class InitiativeManager()***
+**3.class InitiativeManager()***
+
     """
     Helper class for managing initiatives within a Hub. This class is not created by users directly. 
     An instance of this class, called 'initiatives', is available as a property of the Hub object. Users
     call methods on this 'initiatives' object to manipulate (add, get, search, etc) initiatives.
     """
-def add(self, title, description=None, data=None, thumbnail=None):
+
+**Methods**
+
+
+* def add(self, title, description=None, data=None, thumbnail=None):
+
+
         """ 
         Adds a new initiative to the Hub.
 
@@ -168,7 +182,9 @@ def add(self, title, description=None, data=None, thumbnail=None):
             initiative1.item
         """
 
-def get(self, initiative_id):
+* def get(self, initiative_id):
+
+
         """ Returns the initiative object for the specified initiative_id.
 
         =======================    =============================================================
@@ -189,7 +205,9 @@ def get(self, initiative_id):
 
         """
 
-def search(self, scope=None, initiative_id=None, title=None, owner=None, created=None, modified=None, tags=None):
+* def search(self, scope=None, initiative_id=None, title=None, owner=None, created=None, modified=None, tags=None):
+
+
         """ 
         Searches for initiatives.
 
