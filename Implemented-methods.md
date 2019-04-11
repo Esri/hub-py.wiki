@@ -1,102 +1,561 @@
 ## arcgishub.py 
 
-You start by referencing a Hub to interact with and explore, using:
+1. **class Hub()**
+"""
+    Entry point into the Hub module. Lets you access an individual hub and its components.
+    .. code-block:: python
 
-```myHub = Hub("enterprise/community organization URL", username=None, password=None)```
+    from arcgis.gis import GIS
+    gis = arcgis.gis.GIS("https://arcgis.com", "<username>", "<password>")
+    myHub = gis.hub
+    a_Initiative = myHub.initiatives.get(itemId)
+    a_Indicators = a_Initiative.indicators.search()
+    myEvents = myHub.events.search()
 
-Eg. ```myHub = Hub("https://cityxcommunity.maps.arcgis.com/home/index.html", username=None, password=None)```
+    ================    ===============================================================
+    **Argument**        **Description**
+    ----------------    ---------------------------------------------------------------
+    url                 Required string. If no URL is provided by user while connecting 
+                        to the GIS, then the URL will be ArcGIS Online.
+    ----------------    ---------------------------------------------------------------
+    username            Optional string as entered while connecting to GIS. The login user name 
+                        (case-sensitive).
+    ----------------    ---------------------------------------------------------------
+    password            Optional string as entered while connecting to GIS. If a username is 
+                        provided, a password is expected.  This is case-sensitive. If the password 
+                        is not provided, the user is prompted in the interactive dialog.
+    ================    ===============================================================
 
-Providing user credentials, though optional, allows you to access private content and make changes.
+    """
+    
+@property
+    def enterprise_orgId(self):
+        """
+        Returns the org id of the associated AGOL Enterprise Organization for an authorized GIS.
+        """
+
+@property
+    def community_orgId(self):
+        """
+        Returns the org id of the associated AGOL Community Organization for an authorized GIS.
+        """
+
+@property
+    def enterprise_orgUrl(self):
+        """
+        Returns the url of the associated AGOL Enterprise Organization for an authorized GIS.
+        """
+
+@property
+    def community_orgUrl(self):
+        """
+        Returns the url of the associated AGOL Community Organization for an authorized GIS.
+        """
+
+@_lazy_property
+    def initiatives(self):
+        """
+        The resource manager for Hub initiatives. See :class:`~arcgis.apps.hub.InitiativeManager`.
+        """
+
+@_lazy_property
+    def events(self):
+        """
+        The resource manager for Hub events. See :class:`~arcgis.apps.hub.EventsManager`.
+        """
+
+2. **class Initiative()**
+    """
+    Represents an initiative within one's Hub. An Initiative supports 
+    policy- or activity-oriented goals through workflows, tools and team collaboration.
+    """
+
+@property
+    def itemId(self):
+        """
+        Returns the item id of the initiative item
+        """
+
+@property
+    def title(self):
+        """
+        Returns the title of the initiative item
+        """
+
+@property
+    def description(self):
+        """
+        Getter/Setter for the initiative description
+        """
+
+@property
+    def snippet(self):
+        """
+        Getter/Setter for the initiative snippet
+        """
+
+@property
+    def owner(self):
+        """
+        Returns the owner of the initiative item
+        """
+
+@property
+    def url(self):
+        """
+        Returns the url of the initiative editor
+        """
+
+@property
+    def siteUrl(self):
+        """
+        Returns the url of the initiative site
+        """
+
+@_lazy_property
+    def indicators(self):
+        """
+        The resource manager for an Initiative's indicators. 
+        See :class:`~arcgis.apps.hub.IndicatorManager`.
+        """
+
+def delete(self, dry_run=False):
+        """
+        Deletes the initiative. If unable to delete, raises a RuntimeException. To know if you can 
+        safely delete the item, use the optional parameter 'dry_run'
+
+        ===============     ====================================================================
+        **Argument**        **Description**
+        ---------------     --------------------------------------------------------------------
+        dry_run             Optional bool. Available in ArcGIS Enterprise 10.6.1 and higher.If
+                            True, checks if the item can be safely deleted and gives you back
+                            either a dictionary with details. If dependent items are preventing
+                            deletion, a list of such Item objects are provided.
+        ===============     ====================================================================
+
+        :return:
+            A bool containing True (for success) or False (for failure). 
+
+        .. code-block:: python
+
+            USAGE EXAMPLE: Delete an initiative successfully
+
+            initiative1 = myHub.initiatives.get('itemId12345')
+            initiative1.delete()
+
+            >> True
+        """
+
+def update(self, initiative_properties=None, data=None, thumbnail=None, metadata=None):
+        """ Updates the initiative.
 
 
-1. ```myHub.events_map()```
-
-plots the location of events of the Hub on an embedded map.
-
-
-2. ```myHub.event_search(initiative_id=None, title=None, location=None, organizerName=None)```
-
-returns details of matching event(s) based on one or more of the parameters provided. If no parameter is passed, it returns all the events for the hub.
-* `initiative_id` - Events for initiative with given initiative_id. 
-* `title` - Event title string. Eg. `title='Vision Zero'` will return events with 'Vision Zero' as their title.
-* `location` - Event location string. Eg. `location='DC'` will return all events with 'DC' in their location.
-* `organizerName` - Events organized by a particular organizer. 
-
-3. ```myHub.indicator_add(initiative_id, indicator_object)```
-
-adds a new indicator to the initiative apps given
-* `initiative_id` - of the initiative
-* `indicator_object` - dictionary for indicator json definition ([reference](https://github.com/ArcGIS/Hub/blob/master/initiative.md#initiative-data-schema-version-20) for indicator structure)
-
-4. ```myHub.indicator_delete(initiative_id, indicator_id)```
-
-deletes an existing indicator from an initiative given
-* `initiative_id` - of the initiative
-* `indicator_id` - id of existing indicator within initiative
-
-5. ```myHub.indicator_get(initiative_id, indicator_id)```
-
-returns `id`, `itemId`, `name`, `url`, and attribute `mappings` (if available) for every indicator (data) within this initiative.
+        .. note::
+            For initiative_properties, pass in arguments for only the properties you want to be updated.
+            All other properties will be untouched.  For example, if you want to update only the
+            initiative's description, then only provide the description argument in initiative_properties.
 
 
-6. ```myHub.indicator_search(initiative_id, indicator_id=None, url=None, itemId=None, name=None)```
-
-returns details of matching indicator(s) based on one or more of the parameters provided. If no parameter is passed, it returns all the indicators for the initiative.
-* `initiative_id` - _Required_ Initiative to search indicators within. 
-* `indicator_id` - Id for indicator
-* `url` - If applicable for indicator layer
-* `itemId` - If applicable for indicator layer
-* `name` - Name of the indicator.
-
-
-7. ```myHub.initiative_add(initiative_properties, data=None, thumbnail=None, metadata=None, owner=None, folder=None)```
-
-Adds a new initiative to the hub, given:
-* `item_properties` - Required dictionary. See `item_properties` table ([here](https://esri.github.io/arcgis-python-api/apidoc/html/arcgis.gis.toc.html#arcgis.gis.ContentManager.add) for the keys and values.
-* `data` - Optional string. Either a path or URL to the data.
-* `thumbnail` - Optional string. Either a path or URL to a thumbnail image.
-* `metadata`- Optional string. Either a path or URL to the metadata.
-* `owner` - Optional string. Defaults to the logged in user.
-* `folder` - Optional string. Name of the folder where placing item.
+        =====================     ====================================================================
+        **Argument**              **Description**
+        ---------------------     --------------------------------------------------------------------
+        initiative_properties     Required dictionary. See URL below for the keys and values.
+        ---------------------     --------------------------------------------------------------------
+        data                      Optional string. Either a path or URL to the data.
+        ---------------------     --------------------------------------------------------------------
+        thumbnail                 Optional string. Either a path or URL to a thumbnail image.
+        ---------------------     --------------------------------------------------------------------
+        metadata                  Optional string. Either a path or URL to the metadata.
+        =====================     ====================================================================
 
 
-8. ```myHub.initiative_delete(initiative_id, force=False, dry_run=False)```
+        To find the list of applicable options for argument initiative_properties - 
+        https://esri.github.io/arcgis-python-api/apidoc/html/arcgis.gis.toc.html#arcgis.gis.Item.update*
 
-Deletes an existing initiative based on `initiative_id`
-* `force` -Optional bool. Available in ArcGIS Enterprise 10.6.1 and higher. Force deletion is applicable only to items that were orphaned when a server federated to the ArcGIS Enterprise was removed accidentally before properly unfederating it. When called on other items, it has no effect.
-* `dry_run` - Optional bool. Available in ArcGIS Enterprise 10.6.1 and higher.If True, checks if the item can be safely deleted and gives you back either a dictionary with details. If dependent items are preventing deletion, a list of such Item objects are provided.
+        :return:
+           A boolean indicating success (True) or failure (False).
 
-9. ```myHub.initiative_get(initiative_id)```
+        .. code-block:: python
 
-returns the initiative
+            USAGE EXAMPLE: Update an initiative successfully
 
-10. ```myHub.initiative_search(self, initiative_id=None, title=None, owner=None, created=None, modified=None, tags=None)```
-returns details of matching initiative(s) based on one or more of the parameters provided. 
-* `initiative_id` - ItemId of desired initiative
-* `name` - Initiative name string provided. Eg. `name='Vision'` will return all initiatives with 'Vision' in their title.
-* `created` - date created in UNIX format
-* `modified` - date last modified in UNIX format
-* `tags` - An individual tag or list of tags that match an initiative. Eg. `tags='Hub Initiative'` or `tags=['Hub Initiative', 'strategic', 'Home']`
+            initiative1 = myHub.initiatives.get('itemId12345')
+            initiative1.update(initiative_properties={'description':'Create your own initiative to organize people around a shared goal.'})
 
-11. ```myHub.initiative_update(initiative_id, initiative_properties=None, data=None, thumbnail=None, metadata=None)```
+            >> True
+        """
 
-updates an existing initiative given
-* `initiative_id` of the initiative
-* `item_properties` - Required dictionary. See table below for the keys and values.
-* `data` - Optional string. Either a path or URL to the data.
-* `thumbnail` - Optional string. Either a path or URL to a thumbnail image.
-* `metadata` - Optional string. Either a path or URL to the metadata.
+3. ** class InitiativeManager()***
+    """
+    Helper class for managing initiatives within a Hub. This class is not created by users directly. 
+    An instance of this class, called 'initiatives', is available as a property of the Hub object. Users
+    call methods on this 'initiatives' object to manipulate (add, get, search, etc) initiatives.
+    """
+def add(self, title, description=None, data=None, thumbnail=None):
+        """ 
+        Adds a new initiative to the Hub.
 
+        ===============     ====================================================================
+        **Argument**        **Description**
+        ---------------     --------------------------------------------------------------------
+        title               Required string.
+        ---------------     --------------------------------------------------------------------
+        description         Optional string. 
+        ---------------     --------------------------------------------------------------------
+        data                Optional string. Either a path or URL to the data.
+        ---------------     --------------------------------------------------------------------
+        thumbnail           Optional string. Either a path or URL to a thumbnail image.
+        ===============     ====================================================================
 
-12. ```add_derived_indicator(initiative_id, indicator_object)```
+        :return:
+           The initiative if successfully added, None if unsuccessful.
 
+        .. code-block:: python
 
+            USAGE EXAMPLE: Add an initiative successfully
 
-5. ```myHub.initiative_search(initiative_id=None, name=None, created=None, modified=None, tags=None)```
+            initiative1 = myHub.initiatives.add(title='Vision Zero Analysis')
+            initiative1.item
+        """
 
-returns details of matching initiative(s) based on one or more of the parameters provided. 
-* `initiative_id` - ItemId of desired initiative
-* `name` - Initiative name string provided. Eg. `name='Vision'` will return all initiatives with 'Vision' in their title.
-* `created` - number of days within which an initiative was created. Eg. `created=30` returns initiatives created within the last month.
-* `modified` - number of days within which an initiative was modified.
-* `tags` - An individual tag or list of tags that match an initiative. Eg. `tags='Hub Initiative'` or `tags=['Hub Initiative', 'strategic', 'Home']`
+def get(self, initiative_id):
+        """ Returns the initiative object for the specified initiative_id.
+
+        =======================    =============================================================
+        **Argument**               **Description**
+        -----------------------    -------------------------------------------------------------
+        initiative_id              Required string. The initiative identifier.
+        =======================    =============================================================
+
+        :return:
+            The initiative object if the item is found, None if the item is not found.
+
+        .. code-block:: python
+
+            USAGE EXAMPLE: Fetch an initiative successfully
+
+            initiative1 = myHub.initiatives.get('itemId12345')
+            initiative1.item
+
+        """
+
+def search(self, scope=None, initiative_id=None, title=None, owner=None, created=None, modified=None, tags=None):
+        """ 
+        Searches for initiatives.
+
+        ===============     ====================================================================
+        **Argument**        **Description**
+        ---------------     --------------------------------------------------------------------
+        scope               Optional string. Defines the scope of search.
+                            Valid values are official, community or all. Default is None.
+        ---------------     --------------------------------------------------------------------
+        initiative_id       Optional string. Initiative identifier.
+        ---------------     --------------------------------------------------------------------
+        title               Optional string. Return initiatives with provided string in title.
+        ---------------     --------------------------------------------------------------------
+        owner               Optional string. Return initiatives owned by a username.
+        ---------------     --------------------------------------------------------------------
+        created             Optional string. Date the initiative was created. In UNIX time.
+        ---------------     --------------------------------------------------------------------
+        modified            Optional string. Date the initiative was last modified. In UNIX time.
+        ---------------     --------------------------------------------------------------------
+        tags                Optional string. User-defined tags that describe the initiative.
+        ===============     ====================================================================
+
+        :return:
+           A list of matching initiatives.
+        """
+
+4. **class Indicator()**
+    """
+    Represents an indicator within an initiative. Initiatives use Indicators to standardize 
+    data sources for ready-to-use analysis and comparison. Indicators are measurements of a system 
+    including features, calculated metrics, or quantified goals. 
+    """
+
+@property
+    def indicatorId(self):
+        """
+        Returns the id of the indicator
+        """
+
+ @property
+    def indicatorType(self):
+        """
+        Returns the type (Data/Parameter) of the indicator
+        """
+
+@property
+    def optional(self):
+        """
+        Status if the indicator is optional (True/False)
+        """
+
+@property
+    def url(self):
+        """
+        Returns the data url (if configured) of the indicator
+        """
+
+@property
+    def itemId(self):
+        """
+        Returns the item id of the data layer (if configured) of the indicator
+        """
+
+ @property
+    def mappings(self):
+        """
+        Returns the attribute mapping from data layer (if configured) of the indicator
+        """
+
+def delete(self):
+        """
+        Deletes an indicator from the initiative
+
+        :return:
+            A bool containing True (for success) or False (for failure). 
+
+        .. code-block:: python
+
+            USAGE EXAMPLE: Delete an indicator successfully
+
+            indicator1 = initiative1.indicators.get('streetCrashes')
+            indicator1.delete()
+
+            >> True
+        """
+
+def get_data(self):
+        """
+        Retrieves the data associated with an indicator
+        """
+
+def update(self, indicator_properties=None):
+        """
+        Updates properties of an initiative
+
+        :return:
+            A bool containing True (for success) or False (for failure). 
+
+        .. code-block:: python
+
+            USAGE EXAMPLE: Update an indicator successfully
+
+            indicator1_data = indicator1.get_data()
+            indicator1_data['optional'] = False
+            indicator1.update(indicator_properties=indicator1_data)
+
+            >> True
+
+            Refer the indicator definition (`get_data()`) to learn about fields that can be 
+            updated and their acceptable data format.
+
+        """
+
+5. **class IndicatorManager()**
+"""Helper class for managing indicators within an initiative. This class is not created by users directly. 
+    An instance of this class, called 'indicators', is available as a property of the Initiative object. Users
+    call methods on this 'indicators' object to manipulate (add, get, search, etc) indicators of a particular
+    initiative.
+    """
+
+"""
+        Adds a new indicator to given initiative.
+
+        *Key:Value Dictionary Options for Argument indicator_properties*
+
+        =================  =====================================================================
+        **Key**            **Value**
+        -----------------  ---------------------------------------------------------------------
+        id                 Required string. Indicator identifier within initiative template
+        -----------------  ---------------------------------------------------------------------
+        name               Optional string. Indicator name
+        -----------------  ---------------------------------------------------------------------
+        type               Optional string. Valid values are Data, Parameter.
+        -----------------  ---------------------------------------------------------------------
+        optional           Required boolean
+        -----------------  ---------------------------------------------------------------------
+        definition         Optional dictionary. Specification of the Indicator - types, fields
+        -----------------  ---------------------------------------------------------------------
+        source             Optional dictionary. Reference to an API or collection of data along 
+                           with mapping between schemas
+        =================  =====================================================================
+
+        :return:
+           A bool containing True (for success) or False (for failure).
+
+        .. code-block:: python
+
+            USAGE EXAMPLE: Add an indicator successfully
+
+            indicator1_data = {'id': 'streetCrashes', 'type': 'Data', 'optional':False}
+            initiative1.indicators.add(indicator_properties = indicator1_data)
+
+            >> True
+
+        """
+
+def get(self, indicator_id):
+        """ Returns the indicator object for the specified indicator_id.
+
+        =======================    =============================================================
+        **Argument**               **Description**
+        -----------------------    -------------------------------------------------------------
+        indicator_id              Required string. The indicator identifier.
+        =======================    =============================================================
+
+        :return:
+            The indicator object if the indicator is found, None if the indicator is not found.
+
+        """
+
+def search(self, indicator_id=None, url=None, itemId=None, name=None):
+        """ 
+        Searches for indicators within an initiative.
+
+        ===============     ====================================================================
+        **Argument**        **Description**
+        ---------------     --------------------------------------------------------------------
+        indicator_id        Optional string. Indicator identifier.
+        ---------------     --------------------------------------------------------------------
+        url                 Optional string. url registered for indicator in `source` dictionary.
+        ---------------     --------------------------------------------------------------------
+        itemId              Optional string. itemId registered for indicator in `source` dictionary.
+        ---------------     --------------------------------------------------------------------
+        name                Optional string. name registered for indicator in `source` dictionary.
+        ===============     ====================================================================
+
+        :return:
+           A list of matching indicators.
+        """
+
+5. **class Event()**
+"""
+    Represents an event in a Hub. A Hub has many Events that can be associated with an Initiative.
+    Events are meetings for people to support an Initiative. Events are scheduled by an organizer 
+    and have many attendees. An Event has a Group so that they can include content for preparation 
+    as well as gather and archive content during the event for later retrieval or analysis.
+    """
+
+@property
+    def title(self):
+        """
+        Returns the title of the event
+        """
+
+@property
+    def location(self):
+        """
+        Returns the location of the event
+        """
+
+@property
+    def initiativeId(self):
+        """
+        Returns the initiative id of the event if it belongs to an Initiative
+        """
+
+@property
+    def siteId(self):
+        """
+        Returns the site id of the event site
+        """
+
+@property
+    def organizerName(self):
+        """
+        Returns the name of the organizer of the event
+        """
+
+@property
+    def organizers(self):
+        """
+        Returns names of all organizers of the event
+        """
+
+@property
+    def description(self):
+        """
+        Returns description of the event
+        """
+
+ @property
+    def startDate(self):
+        """
+        Returns start date of the event in UNIX time
+        """
+
+@property
+    def endDate(self):
+        """
+        Returns end date of the event in UNIX time
+        """
+
+ @property
+    def creator(self):
+        """
+        Returns creator of the event
+        """
+
+@property
+    def capacity(self):
+        """
+        Returns seating capacity for attendees of the event
+        """
+
+@property
+    def attendance(self):
+        """
+        Returns attendance count for a past event
+        """
+
+@property
+    def status(self):
+        """
+        Returns status of the event
+        """
+
+@property
+    def isCancelled(self):
+        """
+        Check if event is Cancelled
+        """
+
+@property
+    def geometry(self):
+        """
+        Returns co-ordinates of the event location
+        """
+
+5. **class EventManager()**
+"""Helper class for managing events within a Hub. This class is not created by users directly. 
+    An instance of this class, called 'events', is available as a property of the Hub object. Users
+    call methods on this 'events' object to manipulate (add, get, search, get_map etc) events 
+    of a particular Hub. 
+    """
+
+def search(self, initiative_id=None, title=None, location=None, organizerName=None):
+        """ 
+        Searches for events within a Hub.
+
+        ===============     ====================================================================
+        **Argument**        **Description**
+        ---------------     --------------------------------------------------------------------
+        initiative_id       Optional string. Initiative identifier.
+        ---------------     --------------------------------------------------------------------
+        title               Optional string.
+        ---------------     --------------------------------------------------------------------
+        location            Optional string. 
+        ---------------     --------------------------------------------------------------------
+        organizerName       Optional string.
+        ===============     ====================================================================
+
+        :return:
+           A list of matching indicators.
+        """
+
+def get_map(self):
+        """
+        Plot all events for a Hub in an embedded webmap within the notebook.
+        """
