@@ -35,13 +35,14 @@
 """
     
 **Attributes**
-enterprise_orgId:  Returns the org id of the associated AGOL Enterprise Organization for an authorized GIS.
 
-community_orgId: Returns the org id of the associated AGOL Community Organization for an authorized GIS.
+* enterprise_orgId:  Returns the org id of the associated AGOL Enterprise Organization for an authorized GIS.
 
-enterprise_orgUrl: Returns the url of the associated AGOL Enterprise Organization for an authorized GIS.
+* community_orgId: Returns the org id of the associated AGOL Community Organization for an authorized GIS.
 
-community_orgUrl: Returns the url of the associated AGOL Community Organization for an authorized GIS.
+* enterprise_orgUrl: Returns the url of the associated AGOL Enterprise Organization for an authorized GIS.
+
+* community_orgUrl: Returns the url of the associated AGOL Community Organization for an authorized GIS.
 
 
 2. **class Initiative()**
