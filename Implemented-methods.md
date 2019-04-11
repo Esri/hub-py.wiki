@@ -2,6 +2,7 @@
 
 **1. class Hub()**
 
+
 """
     Entry point into the Hub module. Lets you access an individual hub and its components.
 """    
@@ -105,9 +106,11 @@
         """
 
 * def update(self, initiative_properties=None, data=None, thumbnail=None, metadata=None):
-        
+  
+      
 
-""" Updates the initiative.
+        """ 
+        Updates the initiative.
 
 
         .. note::
@@ -316,12 +319,12 @@
 **5. class IndicatorManager()**
 
 
-
-"""Helper class for managing indicators within an initiative. This class is not created by users directly. 
-    An instance of this class, called 'indicators', is available as a property of the Initiative object. Users
-    call methods on this 'indicators' object to manipulate (add, get, search, etc) indicators of a particular
-    initiative.
-    """
+     """
+     Helper class for managing indicators within an initiative. This class is not created by users directly. 
+     An instance of this class, called 'indicators', is available as a property of the Initiative object. Users
+     call methods on this 'indicators' object to manipulate (add, get, search, etc) indicators of a particular
+     initiative.
+     """
 
 """
 
@@ -409,7 +412,7 @@
 **6.class Event()**
 
 
-"""
+    """
     Represents an event in a Hub. A Hub has many Events that can be associated with an Initiative.
     Events are meetings for people to support an Initiative. Events are scheduled by an organizer 
     and have many attendees. An Event has a Group so that they can include content for preparation 
@@ -439,7 +442,8 @@
 
 
 
-"""Helper class for managing events within a Hub. This class is not created by users directly. 
+    """
+    Helper class for managing events within a Hub. This class is not created by users directly. 
     An instance of this class, called 'events', is available as a property of the Hub object. Users
     call methods on this 'events' object to manipulate (add, get, search, get_map etc) events 
     of a particular Hub. 
