@@ -37,10 +37,10 @@
     
 **Properties**
 
-* enterprise_orgId:  Returns the org id of the associated AGOL Enterprise Organization for an authorized GIS.
-* community_orgId: Returns the org id of the associated AGOL Community Organization for an authorized GIS.
-* enterprise_orgUrl: Returns the url of the associated AGOL Enterprise Organization for an authorized GIS.
-* community_orgUrl: Returns the url of the associated AGOL Community Organization for an authorized GIS.
+* enterprise_orgId:  Returns the AGOL org id of the Enterprise Organization associated with this Hub.
+* community_orgId: Returns the AGOL org id of the Community Organization associated with this Hub.
+* enterprise_orgUrl: Returns the AGOL org url of the Enterprise Organization associated with this Hub.
+* community_orgUrl: Returns the AGOL org url of the Community Organization associated with this Hub.
 
 **Lazy Properties**
 
