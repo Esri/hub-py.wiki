@@ -20,7 +20,7 @@ a_Site = myHub.sites.get(itemId)
 * description: Getter/Setter for the site description
 * owner: Returns the owner of the site item
 * tags: Returns the tags of the site item
-* Returns the url of the site
+* url: Returns the url of the site
 
 **Methods**
 
