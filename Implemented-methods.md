@@ -17,6 +17,15 @@
     myEvents = myHub.events.search()
 ```
 
+**OR for newer methods imported from `arcgishub`**
+
+```
+    from arcgishub.hub import Hub
+    myhub = Hub("https://arcgis.com", "<username>", "<password>")
+    a_Initiative = myHub.initiatives.get(itemId)
+    a_Indicators = a_Initiative.indicators.search()
+    myEvents = myHub.events.search()
+```
 """
 
     ================    ===============================================================
@@ -46,6 +55,7 @@
 
 * initiatives: The resource manager for Hub initiatives. See :class:`~arcgis.apps.hub.InitiativeManager`.
 * events: The resource manager for Hub events. See :class:`~arcgis.apps.hub.EventsManager`.
+* sites: The resource manager for Hub sites. See :class:`~hub.sites.SiteManager`
 
 
 
@@ -66,17 +76,23 @@
 * description: Getter/Setter for the initiative description
 * snippet: Getter/Setter for the initiative snippet
 * owner: Returns the owner of the initiative item
-* url:  Returns the url of the initiative editor
-* siteUrl: Returns the url of the initiative site
+* tags: Returns the tags of the initiative item
+* initiative_url:  Returns the url of the initiative editor
+* site_id: Returns the itemid of the initiative site
+* site_url: Returns the url of the initiative site
+* opendata_group_id: Returns the groupId for the content (open data) group
+* collab_group_id: Returns the groupId for the content (open data) group
+
 
 **Lazy Properties**
 
 * indicators: The resource manager for an Initiative's indicators. See :class:`~arcgis.apps.hub.IndicatorManager`.
-
+* sites: The resource manager for an Initiative's sites. See :class:`~hub.sites.SiteManager`.
+* followers(community_gis=None): Fetches the list of followers for initiative, and the private followers if `community_gis` is provided as parameter.
 
 **Methods**
 
-* def delete(self, dry_run=False):
+* def delete(self):
 
 
         """
@@ -107,8 +123,7 @@
 
 * def update(self, initiative_properties=None, data=None, thumbnail=None, metadata=None):
   
-      
-
+     
         """ 
         Updates the initiative.
 
@@ -161,7 +176,7 @@
 **Methods**
 
 
-* def add(self, title, description=None, data=None, thumbnail=None):
+* def add(self, title, description=None, site=None, data=None, thumbnail=None):
 
 
         """ 
@@ -173,6 +188,8 @@
         title               Required string.
         ---------------     --------------------------------------------------------------------
         description         Optional string. 
+        ---------------     --------------------------------------------------------------------
+        site                Optional Site object. 
         ---------------     --------------------------------------------------------------------
         data                Optional string. Either a path or URL to the data.
         ---------------     --------------------------------------------------------------------
@@ -188,6 +205,23 @@
 
             initiative1 = myHub.initiatives.add(title='Vision Zero Analysis')
             initiative1.item
+        """
+
+* def clone(self, initiative, title=None):
+
+
+        """
+        Clone allows for the creation of a site that is derived from the current site.
+
+        ===============     ====================================================================
+        **Argument**        **Description**
+        ---------------     --------------------------------------------------------------------
+        initiative          Required Initiative object of site to be cloned.
+        ---------------     --------------------------------------------------------------------
+        title               Optional String.
+        ===============     ====================================================================
+        :return:
+           Initiative.
         """
 
 * def get(self, initiative_id):
@@ -259,6 +293,7 @@
 * indicatorType: Returns the type (Data/Parameter) of the indicator
 * optional: Status if the indicator is optional (True/False)
 * url: Returns the data layer url (if configured) of the indicator
+* name: Returns the layer name (if configured) of the indicator
 * itemId: Returns the item id of the data layer (if configured) of the indicator
 * mappings: Returns the attribute mapping from data layer (if configured) of the indicator
    
@@ -421,22 +456,52 @@
 
 **Attributes**
 
+* event_id: Returns the unique identifier of the event
 * title: Returns the title of the event
-* location: Returns the location of the event
-* initiativeId: Returns the initiative id of the event if it belongs to an Initiative
-* siteId: Returns the site id of the event site
+* venue: Returns the location of the event
+* address: Returns the street address for the venue of the event
+* initiativeId: Returns the initiative id of the initiative the event belongs to
+* siteId: Returns the site id of the initiative site
 * organizerName: Returns the name of the organizer of the event
-* organizers: Returns names of all organizers of the event
+* organizers: Returns the name and email of the event organizers
 * description: Returns description of the event
-* startDate: Returns start date of the event in UNIX time
-* endDate: Returns end date of the event in UNIX time
+* startDate: Returns start date of the event in milliseconds since UNIX epoch
+* endDate: Returns end date of the event in milliseconds since UNIX epoch
 * creator: Returns creator of the event
 * capacity: Returns attendance capacity for attendees of the event
 * attendance: Returns attendance count for a past event
-* status: Returns status of the event
+* access: Returns access permissions of the event
 * isCancelled: Check if event is Cancelled
 * geometry: Returns co-ordinates of the event location
 
+* def delete(self)
+
+        """
+        Deletes an event
+        :return:
+            A bool containing True (for success) or False (for failure). 
+        .. code-block:: python
+            USAGE EXAMPLE: Delete an event successfully
+            event1 = myhub.events.get(24)
+            event1.delete()
+            >> True
+        """
+
+
+* def update(self, event_properties):
+
+
+        """
+        Updates properties of an event
+        :return:
+            A bool containing True (for success) or False (for failure). 
+        .. code-block:: python
+            USAGE EXAMPLE: Update an event successfully
+            event1 = myhub.events.get(id)
+            event_properties = {'status': 'planned', description: 'Test'}
+            event1.update(event_properties)
+            >> True
+        """
 
 **7.class EventManager()**
 
@@ -452,28 +517,104 @@
 **Methods**
 
 
-* def search(self, initiative_id=None, title=None, location=None, organizerName=None):
+* def add(self, event_properties):
 
 
-        """ 
-        Searches for events within a Hub.
+
+        """
+        Adds an event for an initiative.
 
         ===============     ====================================================================
         **Argument**        **Description**
         ---------------     --------------------------------------------------------------------
-        initiative_id       Optional string. Initiative identifier.
-        ---------------     --------------------------------------------------------------------
-        title               Optional string.
-        ---------------     --------------------------------------------------------------------
-        location            Optional string. 
-        ---------------     --------------------------------------------------------------------
-        organizerName       Optional string.
+        event_properties    Required dictionary. See table below for the keys and values.
         ===============     ====================================================================
+        
 
+        *Key:Value Dictionary Options for Argument event_properties*
+        =================  =====================================================================
+        **Key**            **Value**
+        -----------------  ---------------------------------------------------------------------
+        title              Required string. Name of event.
+        -----------------  ---------------------------------------------------------------------
+        description        Required string. Description of the event.
+        -----------------  ---------------------------------------------------------------------
+        initiaitve_id      Required string. Name label of the item.
+        -----------------  ---------------------------------------------------------------------
+        venue              Required string. Venue name for the event.
+        -----------------  ---------------------------------------------------------------------
+        address1           Required string. Street address for the venue.
+        -----------------  ---------------------------------------------------------------------
+        status             Required string. Access of event. Valid values are private, planned, public.
+        -----------------  ---------------------------------------------------------------------
+        startDate          Required start date of the event in milliseconds since UNIX epoch.
+        -----------------  ---------------------------------------------------------------------
+        endDate            Required end date of the event in milliseconds since UNIX epoch.
+        -----------------  ---------------------------------------------------------------------
+        isAllDay           Required boolean. Indicates if the event is a day long event.
+        -----------------  ---------------------------------------------------------------------
+        capacity           Optional integer. The attendance capacity of the event venue.
+        -----------------  ---------------------------------------------------------------------
+        address2           Optional string.  Additional information about event venue street address.
+        -----------------  ---------------------------------------------------------------------
+        onlineLocation     Optional string. Web URL or other details for online event.
+        -----------------  ---------------------------------------------------------------------
+        organizers         Optional list of dictionary of keys `name` and `contact` for each organizer's 
+                           name and email. Default values are name and email of event creator.
+        =================  =====================================================================
+
+        :return:
+            Event if successfully added.
+
+        .. code-block:: python
+            USAGE EXAMPLE: Add an event successfully
+            event_properties = {
+                'title':'Test Event',
+                'description': 'Testing with python',
+                'initiativeId': '43f..',
+                'venue': 'Washington Monument',
+                'address1': '2 15th St NW, Washington, District of Columbia, 20024',
+                'status': 'planned',
+                'startDate': 1562803200,
+                'endDate': 1562889600,
+                'isAllDay': 1
+            }
+            new_event = myhub.events.add(event_properties)
+        """
+
+
+* def search(self, initiative_id=None, title=None, venue=None, organizer_name=None):
+
+
+        """ 
+        Searches for events within a Hub.
+        ===============     ====================================================================
+        **Argument**        **Description**
+        ---------------     --------------------------------------------------------------------
+        initiative_id       Optional string. Initiative itemid.
+        ---------------     --------------------------------------------------------------------
+        title               Optional string. Title of the event.
+        ---------------     --------------------------------------------------------------------
+        venue               Optional string. Venue where event is held.
+        ---------------     --------------------------------------------------------------------
+        organizer_name      Optional string. Name of the organizer of the event.
+        ===============     ====================================================================
         :return:
            A list of matching indicators.
         """
 
+* def get(self, event_id):
+
+
+        """ Get the event for the specified event_id.
+        =======================    =============================================================
+        **Argument**               **Description**
+        -----------------------    -------------------------------------------------------------
+        event_id                   Required integer. The event identifier.
+        =======================    =============================================================
+        :return:
+            The event object.
+        """
 
 * def get_map(self):
 
