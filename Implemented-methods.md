@@ -474,6 +474,8 @@
 * isCancelled: Check if event is Cancelled
 * geometry: Returns co-ordinates of the event location
 
+**Methods**
+
 * def delete(self)
 
         """
