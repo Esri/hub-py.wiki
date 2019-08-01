@@ -6,7 +6,7 @@ myhub = Hub("url", "<username>", "<password>")  #url could be AGOL or ArcGIS Ent
 a_Site = myHub.sites.get(itemId)
 ```
 
-** 1. class Site()**
+**1. class Site()**
 
     """
     Represents a site within a Hub. A site is a container for 
@@ -73,7 +73,7 @@ Example to [delete a site](https://github.com/esridc/hub-py/blob/master/examples
 Example to [update a site](https://github.com/esridc/hub-py/blob/master/examples/For%20arcgishub/Working%20with%20Sites-Hub.ipynb#Creating-open-data-site)
 
 
-** 2.class SiteManager()**
+**2.class SiteManager()**
 
     """
     Helper class for managing sites within a Hub. This class is not created by users directly. 
