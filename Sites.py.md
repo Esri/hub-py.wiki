@@ -38,6 +38,7 @@ a_Site = myHub.sites.get(itemId)
             >> True
         """
 
+Example to [delete a site](https://github.com/esridc/hub-py/blob/master/examples/For%20arcgishub/Working%20with%20Sites-Hub.ipynb#Creating-open-data-site)
 
 * def update(self, site_properties=None, data=None, thumbnail=None, metadata=None):
 
@@ -68,6 +69,8 @@ a_Site = myHub.sites.get(itemId)
             site1.update(site_properties={'description':'Description for site.'})
             >> True
         """
+
+Example to [update a site](https://github.com/esridc/hub-py/blob/master/examples/For%20arcgishub/Working%20with%20Sites-Hub.ipynb#Creating-open-data-site)
 
 
 ** 2.class SiteManager()**
@@ -109,6 +112,8 @@ a_Site = myHub.sites.get(itemId)
             site1.item
         """
 
+Example to add [initiative site](https://github.com/esridc/hub-py/blob/master/examples/For%20arcgishub/Working%20with%20Sites-Hub.ipynb#Creating-initiative-with-site) and [standalone site](https://github.com/esridc/hub-py/blob/master/examples/For%20arcgishub/Working%20with%20Sites-Hub.ipynb#Creating-open-data-site)
+
 
 
 * def clone(self, site, title=None):
@@ -128,6 +133,16 @@ a_Site = myHub.sites.get(itemId)
            Site.
         """
 
+Example to [clone a site in the same AGOL org](https://github.com/esridc/hub-py/blob/master/examples/For%20arcgishub/Working%20with%20Sites-Hub.ipynb#Copy-a-site-within-the-same-org)
+
+
+Example to [clone a site in another AGOL org](https://github.com/esridc/hub-py/blob/master/examples/For%20arcgishub/Working%20with%20Sites-Hub.ipynb#Clone-site-to-another-AGOL-org)
+
+Example to [clone a site from an enterprise to AGOL org](https://github.com/esridc/hub-py/blob/master/examples/For%20arcgishub/Working%20with%20Sites-Hub.ipynb#Cloning-from-enterprise-to-AGOL)
+
+Example to [clone a site from an AGOL to enterprise org](https://github.com/esridc/hub-py/blob/master/examples/For%20arcgishub/Working%20with%20Sites-Hub.ipynb#Cloning-from-AGOL-to-Enterprise)
+
+
 
 * def get(self, site_id):
 
@@ -145,6 +160,8 @@ a_Site = myHub.sites.get(itemId)
             site1 = myHub.sites.get('itemId12345')
             site1.item
         """
+
+Example to [fetch a site] (https://github.com/esridc/hub-py/blob/master/examples/For%20arcgishub/Working%20with%20Sites-Hub.ipynb#Fetching-site)
 
 
 * def search(self, title=None, owner=None, created=None, modified=None, tags=None):
@@ -170,3 +187,5 @@ a_Site = myHub.sites.get(itemId)
         :return:
            A list of matching sites.
         """
+
+Example to [search a site](https://github.com/esridc/hub-py/blob/master/examples/For%20arcgishub/Working%20with%20Sites-Hub.ipynb#Searching-for-sites)
