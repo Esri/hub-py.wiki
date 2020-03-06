@@ -78,6 +78,8 @@ Example to [delete a site](https://github.com/esridc/hub-py/blob/master/examples
 Example to [update a site](https://github.com/esridc/hub-py/blob/master/examples/For%20arcgishub/Working%20with%20Sites-Hub.ipynb#Creating-open-data-site)
 
 * def add_catalog_group(self, group_id):
+
+
         """
         ===============     ====================================================================
         **Argument**        **Description**
@@ -87,6 +89,8 @@ Example to [update a site](https://github.com/esridc/hub-py/blob/master/examples
         """
 
 * def delete_catalog_group(self, group_id):
+
+
         """
         ===============     ====================================================================
         **Argument**        **Description**
@@ -96,6 +100,8 @@ Example to [update a site](https://github.com/esridc/hub-py/blob/master/examples
         """
 
 * def update_layout(self, layout):
+
+
         """ Updates the layout of the site.
         =====================     ====================================================================
         **Argument**              **Description**
