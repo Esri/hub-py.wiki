@@ -242,6 +242,8 @@ Example to [search a site](https://github.com/esridc/hub-py/blob/master/examples
 * slug: Returns the page slug
 
 * def update(self, page_properties=None, slug=None, data=None, thumbnail=None, metadata=None):
+
+
         """ Updates the page.
         .. note::
             For page_properties, pass in arguments for only the properties you want to be updated.
@@ -270,6 +272,8 @@ Example to [search a site](https://github.com/esridc/hub-py/blob/master/examples
         """
 
 * def delete(self):
+
+
         """
         Deletes the page. If unable to delete, raises a RuntimeException.
         :return:
@@ -282,6 +286,8 @@ Example to [search a site](https://github.com/esridc/hub-py/blob/master/examples
         """
 
 **4. class PageManager(object)
+
+
     """
     Helper class for managing pages within a Hub. This class is not created by users directly. 
     An instance of this class, called 'pages', is available as a property of the Site object. Users
@@ -289,6 +295,8 @@ Example to [search a site](https://github.com/esridc/hub-py/blob/master/examples
     """
 
 * def add(self, title, site=None):
+
+
         """ 
         Returns the pages linked to the specific site.
         =======================    =============================================================
@@ -312,6 +320,8 @@ Example to [search a site](https://github.com/esridc/hub-py/blob/master/examples
         """
 
 * def clone(self, page, site=None):
+
+
         """
         Clone allows for the creation of a page that is derived from the current page.
 
@@ -327,6 +337,8 @@ Example to [search a site](https://github.com/esridc/hub-py/blob/master/examples
         """
 
 * def get(self, page_id):
+
+
         """ 
         Returns the page object for the specified page_id.
         =======================    =============================================================
@@ -343,6 +355,8 @@ Example to [search a site](https://github.com/esridc/hub-py/blob/master/examples
         """
 
 * def link(self, page, site=None, slug=None):
+
+
         """ 
         Links the page to the specific site.
         =======================    =============================================================
@@ -368,6 +382,8 @@ Example to [search a site](https://github.com/esridc/hub-py/blob/master/examples
         """
 
 * def unlink(self, page, site=None):
+
+
         """ 
         Unlinks the page from the specific site.
         =======================    =============================================================
@@ -391,6 +407,8 @@ Example to [search a site](https://github.com/esridc/hub-py/blob/master/examples
         """
     
 * def search(self, title=None, owner=None, created=None, modified=None, tags=None):
+
+
         """ 
         Searches for pages.
         ===============     ====================================================================
