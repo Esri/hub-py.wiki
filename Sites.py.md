@@ -203,7 +203,7 @@ Example to [clone a site from an AGOL to enterprise org](https://github.com/esri
             site1.item
         """
 
-Example to [fetch a site](https://github.com/esridc/hub-py/blob/master/examples/For%20arcgishub/Working%20with%20Sites-Hub.ipynb#Fetching-site)
+Example to [fetch a site](https://github.com/Esri/hub-py/blob/master/examples/For%20arcgishub/Accessing%20sites.ipynb)
 
 
 * def search(self, title=None, owner=None, created=None, modified=None, tags=None):
