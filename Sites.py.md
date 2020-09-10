@@ -230,7 +230,7 @@ Example to [fetch a site](https://github.com/esridc/hub-py/blob/master/examples/
            A list of matching sites.
         """
 
-Example to [search a site](https://github.com/esridc/hub-py/blob/master/examples/For%20arcgishub/Working%20with%20Sites-Hub.ipynb#Searching-for-sites)
+Example to [search a site](https://github.com/Esri/hub-py/blob/master/examples/For%20arcgishub/Accessing%20sites.ipynb)
 
 
 **2.class Page()**
