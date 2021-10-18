@@ -273,3 +273,91 @@ These channels are used to house posts and provide permissions/access to groups/
         channel.delete()
         >> True
         """
+**4. class ChannelManager()**
+"""
+Helper class for managing channels for discussions. 
+"""
+
+**Methods**
+* def search(self, max_channels=None):
+
+        """
+        Gets all the channels and returns in a paginated format.
+
+        ================    ===============================================================
+        **Argument**        **Description**
+        ----------------    ---------------------------------------------------------------
+        max_channels        Optional int. Number of channels to show since results are paginated.
+        ================    ===============================================================
+
+
+        Usage Example:
+        channels = myHub.discussions.channels.search(max_posts=2)
+        >>  [
+                <channel_id:c1f592e6c6a84a37b94613df3683f5e5 access:"public" groups:[] creator:prod-pre-hub>, 
+                <channel_id:e133ad215b2a4799883fad6b9f06b5c9 access:"public" groups:[] creator:prod-pre-hub>
+            ]
+        """
+* def get(self, id):
+
+        """
+        Gets a specific channel by specifying the channel's id.
+        
+        ================    ===============================================================
+        **Argument**        **Description**
+        ----------------    ---------------------------------------------------------------
+        id                  Required string. The ID of the channel to retrieve.
+        ================    ===============================================================
+
+        Usage Example:
+        channel = myHub.discussions.channels.get('itemid12345')
+        >> <channel_id:"itemid12345" access:"public" groups:[] creator:"prod-pre-hub">
+        """
+* def add(self, channelProperties):
+
+        """
+        ================    ===============================================================
+        **Argument**        **Description**
+        ----------------    ---------------------------------------------------------------
+        access              Required string. Platform level access, can be any of the following:
+                            org, private, public
+        ----------------    ---------------------------------------------------------------
+        groups              Required string array. Array of platform groupIds used to designate 
+                            "private" channels
+        ----------------    ---------------------------------------------------------------
+        allowReply          Optional boolean, default: true. determines whether replies can 
+                            be made to posts.
+        ----------------    ---------------------------------------------------------------
+        allowAnonymous      Optional boolean, default: false. For public channels, determines 
+                            whether unauthenticated users can create posts.
+        ----------------    ---------------------------------------------------------------
+        softDelete          Optional boolean, default: true. determines deletion policy for 
+                            channel. when true, DELETE post operations will flag a post as 
+                            deleted as opposed to SQL delete. soft deleted posts can be restored.
+        ----------------    ---------------------------------------------------------------
+        defaultPostStatus   Optional string, default: "approved". Initial status applied to 
+                            posts in channel. Possible inputs include: pending, approved, 
+                            rejected, deleted, and hidden.
+        ----------------    ---------------------------------------------------------------
+        allowReaction       Optional boolean, default: true. determines whether reactions 
+                            can be created for posts in channel.
+        ----------------    ---------------------------------------------------------------
+        allowedReactions    Optional string array, default null. determines which reactions
+                            can be made for posts in channel. if null, all reactions can be 
+                            made. Possible options for array include: "thumbs_up", 
+                            "thumbs_down", "thinking", "heart", "one_hundred", "sad", 
+                            "laughing", "surprised".
+        ----------------    ---------------------------------------------------------------
+        blockWords          Optional string array. not yet implemented. In the future, this 
+                            will be used for words or phrases that can be used to automatically 
+                            moderate posts.                
+        ================    ===============================================================
+
+        EXAMPLE RESPONSE:
+        properties = {
+            "access": "private",
+            "groups": ["3ef"]
+        }
+        channel = myHub.discussions.channels.add(properties)
+        >> <channel_id:"c1f592e6c6a84a37b94613df3683f5e5" access:"private" groups:["3ef"] creator:"prod-pre-hub">
+        """
