@@ -71,3 +71,47 @@ The levels of privacy and permissions for posts are determined by the channels t
         post.delete()
         >> True
         """
+* def add_reaction(self, value):
+
+        """
+        Add a reaction to the post.
+
+        ================    ===============================================================
+        **Argument**        **Description**
+        ----------------    ---------------------------------------------------------------
+        value               Required string. Provide a reaction type such as "thumbs_up",
+                            "heart", etc.   
+        ================    ===============================================================
+
+        Returns True if reaction was successfully added
+        Returns False if reaction was not able to be added
+            - Could result in 404: Post does not exist OR User lacks permission to read from post channel
+            - Could result in 403: Reactions are disabled in post channel OR Specific reaction value is not allowed by post channel
+
+        Usage Example:
+        post = myHub.discussions.posts.get('itemid12345')
+        post.add_reaction("thumbs_up")
+        >> True
+        """
+* def delete_reaction(self, id):
+
+        """
+        Delete a reaction on the post.
+
+        ================    ===============================================================
+        **Argument**        **Description**
+        ----------------    ---------------------------------------------------------------
+        value               Required string. The ID of the reaction to be deleted.
+        ================    ===============================================================
+
+        Returns True if reaction was sucessfully deleted
+        Return False if something went wrong creating a reaction
+            - Reaction was not found
+            - User is not the reaction author
+
+        Usage Example: 
+        post = myHub.discussions.posts.get('itemid12345')
+        post.delete_reaction("reactionid12345")
+        >> True
+        """
+**2. class PostManager()**
