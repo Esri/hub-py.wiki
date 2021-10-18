@@ -203,3 +203,73 @@ Helper class for managing posts within a discussion.
         post = myHub.discussions.posts.add(properties)
         >> <title:"this is my title" creator:prod-pre-hub created:2021-08-25T20:37:20.440Z>
         """
+
+**3. class Channel()**
+```
+"""
+Represents a Channel within a Hub Discussion. 
+These channels are used to house posts and provide permissions/access to groups/orgs.
+"""
+```
+**Attributes**
+* allowReply: Returns a boolean representing if replies are allowed on posts.
+* allowAnonymous: Returns a boolean representing if anonymous users can create posts.
+* softDelete: Returns a boolean showing if soft-delete strategy is on for posts, meaning that DELETE actions flag posts as deleted as opposed to permanent deletion.
+* defaultPostStatus: Returns the status of a post when they are added to a channel
+* allowReaction: Returns a boolean that shows if reactions are allowed on posts
+* id: Returns the channel's id
+* access: Returns a string that represents the platform level access for the channel
+* orgs: Returns an array of org Ids used to define "org" and "public" channels
+* groups: Returns an array of group Ids used to define "private" channels
+* creator: Returns the creator of the channel
+* editor: Returns the editor of the channel
+* created: Returns the time and date of when the channel was created
+* updated: Returns the time and date of when the channel was updated
+
+**Methods**
+* def update(self, allowReply=None, allowAnonymous=None, softDelete=None, defaultPostStatus=None, allowReaction=None, allowedReactions=None):
+
+        """
+        Update a channel by providing the fields that need to be updated. 
+        Note: once a channel is created, its access, orgs, and groups configurations cannot be changed
+
+        ================    ===============================================================
+        **Argument**        **Description**
+        ----------------    ---------------------------------------------------------------
+        allowReply          Optional boolean. Determines whether replies can be made to posts.
+        ----------------    ---------------------------------------------------------------
+        allowAnonymous      Optional boolean. For public channels, determines whether 
+                            unauthenticated users can create posts.
+        ----------------    ---------------------------------------------------------------
+        softDelete          Optional boolean. determines deletion policy for channel. 
+                            When true, DELETE post operations will flag a post as deleted as 
+                            opposed to SQL delete. soft deleted posts can be restored.
+        ----------------    ---------------------------------------------------------------
+        defaultPostStatus   Optional PostStatus ("pending", "approved", "rejected", "deleted", 
+                            "hidden".). Initial status applied to posts in channel.
+        ----------------    ---------------------------------------------------------------
+        allowReaction       Optional boolean. Determines whether reactions can be created 
+                            for posts in channel.
+        ----------------    ---------------------------------------------------------------
+        allowedReactions    Optional PostReaction ("thumbs_up", "thumbs_down", "thinking", 
+                            "heart", "one_hundred", "sad", "laughing", "surprised"). 
+                            Determines which reactions can be made for posts in channel. 
+                            If null, all reactions can be made.
+        ================    ===============================================================        
+
+        Usage Example:
+        channel = myHub.discussions.channels.get('itemid12345')
+        channel.update(allowReply=False)
+        >> <channel_id:"itemid12345" access:"public" groups:[] creator:"prod-pre-hub">
+        """
+* def delete(self):
+
+        """
+        Deletes a channel. Only the manager of the channel can delete it.
+        All posts owned by that channel will also be deleted.
+        
+        Usage Example:
+        channel = myHub.discussions.channels.get('itemid12345')
+        channel.delete()
+        >> True
+        """
